@@ -1,0 +1,51 @@
+{
+  "database": {
+    "driver": "sqlite",
+    "database_path": "./data/weather.db"
+  },
+  "api": {
+    "provider": "openweathermap",
+    "base_url": "https://api.openweathermap.org/data/2.5",
+    "timeout": 30,
+    "retry_attempts": 3
+  },
+  "cities": {
+    "default_cities": [
+      "Moscow",
+      "London",
+      "New York",
+      "Tokyo",
+      "Berlin",
+      "Paris",
+      "Sydney",
+      "Beijing",
+      "Dubai",
+      "São Paulo"
+    ],
+    "city_groups": {
+      "europe": ["Moscow", "London", "Berlin", "Paris", "Rome"],
+      "asia": ["Tokyo", "Beijing", "Seoul", "Singapore", "Delhi"],
+      "america": ["New York", "Los Angeles", "Toronto", "São Paulo", "Mexico City"],
+      "test": ["Moscow", "London"]
+    }
+  },
+  "etl": {
+    "extract_batch_size": 10,
+    "extract_delay": 1.0,
+    "enable_data_validation": true,
+    "staging_cleanup_days": 7,
+    "load_batch_size": 100
+  },
+  "dashboard": {
+    "host": "0.0.0.0",
+    "port": 8050,
+    "debug": false,
+    "auto_open": false,
+    "update_interval": 300000
+  },
+  "logging": {
+    "level": "INFO",
+    "format": "%(asctime)s - %(name)s - %(levelname)s - %(message)s",
+    "date_format": "%Y-%m-%d %H:%M:%S"
+  }
+}
